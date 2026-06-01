@@ -1,0 +1,230 @@
+@import url("https://font.emtech.cc/css/Cubic11");
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Cubic11', monospace;
+  image-rendering: pixelated;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Panes ── */
+.pane {
+  min-height: 50dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.pane--dark {
+  background-color: #1a0e10;
+  background-image: radial-gradient(rgba(255,200,206,.13) 1px, transparent 1px),
+                    radial-gradient(rgba(255,200,206,.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  --card-bg:  #2d1519;
+  --border:   #4d2530;
+  --text:     #FEF3F2;
+  --muted:    rgba(255, 200, 206, 0.45);
+  --accent:   #c4566a;
+  --sep:      #4d2530;
+}
+
+.pane--light {
+  background-color: #fff0f3;
+  background-image: radial-gradient(rgba(196,86,106,.25) 1px, transparent 1px),
+                    radial-gradient(rgba(196,86,106,.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  --card-bg:  #fff8f9;
+  --border:   #c4566a;
+  --text:     #4B1F29;
+  --muted:    #9a5f6a;
+  --accent:   #c4566a;
+  --sep:      rgba(196, 86, 106, 0.25);
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 var(--border);
+  border-radius: 0;
+  padding: 20px;
+  width: 100%;
+  /* height: 40vh; */
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background: var(--border);
+  image-rendering: pixelated;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.avatar--photo {
+  image-rendering: auto;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.bio {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── Bottom row ── */
+.card-bottom {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-top: 1px solid var(--sep);
+  padding-top: 12px;
+}
+
+/* 88x31 buttons */
+.buttons-88 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
+.buttons-88 a {
+  display: block;
+  line-height: 0;
+}
+
+.buttons-88 img {
+  display: block;
+  width: 176px;
+  height: 62px;
+  image-rendering: pixelated;
+  transition: transform 0.12s ease-out;
+}
+
+.buttons-88 p {
+  margin-top: 0.5rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.buttons-88 .marquee {
+  width: 176px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.buttons-88 .marquee span {
+  display: inline-block;
+  min-width: 100%;
+  padding-left: 100%;
+  animation: marquee 4s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttons-88 .marquee span {
+    padding-left: 0;
+    animation: none;
+  }
+}
+
+.buttons-88 a:hover img,
+.buttons-88 a:focus-visible img {
+  transform: translateY(-4px);
+}
+
+/* icon-only social links */
+.social-icons {
+  display: grid;
+  grid-template-columns: repeat(3, 32px);
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  transition: transform 0.12s ease-out;
+}
+
+.social-icons a:hover,
+.social-icons a:focus-visible {
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.social-icons img {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+@media (max-width: 380px) {
+  .card-bottom {
+    grid-template-columns: 1fr;
+  }
+}
